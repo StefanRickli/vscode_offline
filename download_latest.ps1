@@ -43,10 +43,15 @@ Copy-Item "$ExtensionsListFile" "$OutDir\"
 Copy-Item "$RemoteScriptsDefinitions" "$OutDir\" -ErrorAction Ignore
 Copy-Item "$RemoteScripts" "$OutDir\" -Recurse -ErrorAction Ignore
 
-Write-Output "Downloading VS Code $LatestVersion (sha256=$LatestCommit)..."
-$VsCodeDownloadUrl = "https://update.code.visualstudio.com/${LatestVersion}/win32-x64-user/stable"
+Write-Output "Downloading VS Code (User Installation) $LatestVersion (sha256=$LatestCommit)..."
+$VsCodeUserDownloadUrl = "https://update.code.visualstudio.com/${LatestVersion}/win32-x64-user/stable"
 $OutFile = Join-Path $OutDir "\VSCodeUserSetup-x64-${LatestVersion}.exe"
-.\local_scripts\download_using_proxy.ps1 -uri "$VsCodeDownloadUrl" -OutFile "$OutFile" -ProxyUrl $ProxyUrl -ProxyCredential $ProxyCredential
+.\local_scripts\download_using_proxy.ps1 -uri "$VsCodeUserDownloadUrl" -OutFile "$OutFile" -ProxyUrl $ProxyUrl -ProxyCredential $ProxyCredential
+
+Write-Output "Downloading VS Code (System-Wide Installation) $LatestVersion (sha256=$LatestCommit)..."
+$VsCodeSystemDownloadUrl = "https://update.code.visualstudio.com/${LatestVersion}/win32-x64/stable"
+$OutFile = Join-Path $OutDir "\VSCodeSystemSetup-x64-${LatestVersion}.exe"
+.\local_scripts\download_using_proxy.ps1 -uri "$VsCodeSystemDownloadUrl" -OutFile "$OutFile" -ProxyUrl $ProxyUrl -ProxyCredential $ProxyCredential
 
 Write-Output "Downloading VS Code Server $LatestVersion..."
 $vscode_server_url = "https://update.code.visualstudio.com/commit:${LatestCommit}/server-linux-x64/stable"
