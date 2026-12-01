@@ -47,8 +47,8 @@ try {
     Remove-Item -Force -ErrorAction Ignore @(".\${ArchiveName}.tar", ".\${ArchiveName}.tar.gz")
 
     Write-Output "Packing necessary files into '${ArchiveName}.tar.gz'"
-    $dummy = & "C:\Program Files\7-Zip\7z.exe" a -ttar ".\${ArchiveName}.tar" $FileList
-    $dummy = & "C:\Program Files\7-Zip\7z.exe" a -tgzip ".\${ArchiveName}.tar.gz" ".\${ArchiveName}.tar"
+    & "C:\Program Files\7-Zip\7z.exe" a -ttar ".\${ArchiveName}.tar" $FileList | Out-Null
+    & "C:\Program Files\7-Zip\7z.exe" a -tgzip ".\${ArchiveName}.tar.gz" ".\${ArchiveName}.tar" | Out-Null
 
     $UserName = ($Env:UserName).ToUpper()
     $TargetUserHome = "/home/${UserName}"

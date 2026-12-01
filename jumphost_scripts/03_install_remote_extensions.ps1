@@ -35,8 +35,8 @@ try {
 
     $FileList = $Extensions.FullName
 
-    $dummy = & "C:\Program Files\7-Zip\7z.exe" a -ttar ".\${ArchiveName}.tar" $FileList
-    $dummy = & "C:\Program Files\7-Zip\7z.exe" a -tgzip ".\${ArchiveName}.tar.gz" ".\${ArchiveName}.tar"
+    & "C:\Program Files\7-Zip\7z.exe" a -ttar ".\${ArchiveName}.tar" $FileList | Out-Null
+    & "C:\Program Files\7-Zip\7z.exe" a -tgzip ".\${ArchiveName}.tar.gz" ".\${ArchiveName}.tar" | Out-Null
     Remove-Item ".\${ArchiveName}.tar"
 
     $UserName = ($Env:UserName).ToUpper()
