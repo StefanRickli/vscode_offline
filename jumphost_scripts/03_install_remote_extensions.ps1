@@ -40,6 +40,10 @@ try {
     Remove-Item ".\${ArchiveName}.tar"
 
     $UserName = ($Env:UserName).ToUpper()
+    $UserNameChoice = Read-Host -Prompt "Target user '${UserName}' for SSH connection (Case Sensitive!).`nType other user or hit ENTER to use suggested username"
+    if ('' -ne $UserNameChoice) {
+        $UserName = $UserNameChoice
+    }
     $TargetUserHome = "/home/${UserName}"
 
     Write-Output "Uploading Files to ${TargetHost}"
