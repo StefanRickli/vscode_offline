@@ -70,7 +70,7 @@ foreach ($ExtensionIdentifier in $allExtensions)
 Write-Output "Packing everything into '${OutDir}.zip'"
 $CompressArgs = @{
   LiteralPath = @("$OutDir") + (Get-ChildItem -Recurse ".\jumphost_scripts").FullName
-  CompressionLevel = "NoCompression"
+  CompressionLevel = "Fastest"
   DestinationPath = ".\vscode-${LatestVersion}.zip"
   Force = $true
 }
