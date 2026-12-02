@@ -75,13 +75,21 @@ chmod +x "${RemoteTempDir}/patch_vscode_server.sh" || exit 1
 "${RemoteTempDir}/patch_vscode_server.sh" "${TargetBinDir}/bin/code-server" || exit 1
 
 echo "Running post-installation scripts defined in remote_post_install_scripts.json"
-chmod +x "${RemoteTempDir}"/post_install/*.sh
 
-for file in "${RemoteTempDir}"/post_install/*.sh; do
-    echo "Running: $file"
-    "$file"
-done
-echo "Done."
+shopt -s nullglob
+files=("${RemoteTempDir}"/post_install/*.sh)
+shopt -u nullglob
+
+if (( `${#files[@]} == 0 )); then
+    echo "No post-installation scripts found."
+else
+    for file in "`${files[@]}"; do
+        echo "Running: `$file"
+        chmod +x "`$file" || exit 1
+        "`$file" || exit 1
+    done
+    echo "Done."
+fi
 
 echo "VS Code Server ${Version} installation successful."
 "@ -replace "`r", ""
