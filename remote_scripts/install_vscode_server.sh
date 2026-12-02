@@ -22,5 +22,3 @@ sudo sed -i '/[[:space:]]mobile.events.data.microsoft.com$/d' /etc/hosts
 echo '8.8.8.8 mobile.events.data.microsoft.com' | sudo tee -a /etc/hosts >/dev/null
 sudo sed -i '/[[:space:]]marketplace.visualstudio.com$/d' /etc/hosts
 echo '8.8.8.8 marketplace.visualstudio.com' | sudo tee -a /etc/hosts >/dev/null
-
-cd "$target_bin_dir"
