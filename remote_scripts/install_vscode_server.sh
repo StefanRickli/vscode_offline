@@ -24,12 +24,3 @@ sudo sed -i '/[[:space:]]marketplace.visualstudio.com$/d' /etc/hosts
 echo '8.8.8.8 marketplace.visualstudio.com' | sudo tee -a /etc/hosts >/dev/null
 
 cd "$target_bin_dir"
-
-echo "Running Post-Install Scripts..."
-for script in "$remote_temp_dir"/*.sh; do
-    chmod +x "$script"
-    # Exclude the current script to avoid recursions
-    if [ $(basename $0) = $(basename "$script") ]; then continue; fi
-    echo "Running: $script"
-    bash "$script"
-done
